@@ -23,7 +23,7 @@ agy plugin install https://github.com/Clarity-Markets/clarity-plugin
 ### Cursor
 Click to install directly in Cursor:
 
-[Add Clarity to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=clarity&config=eyJ1cmwiOiJodHRwczovL2FwaS5jbGFyaXR5LW1hcmtldHMuY29tL21jcCJ9)
+[![Add Clarity to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=clarity&config=eyJ1cmwiOiJodHRwczovL2FwaS5jbGFyaXR5LW1hcmtldHMuY29tL21jcCJ9)
 
 ### Claude (Web / Desktop) & ChatGPT
 - **Remote MCP Server URL**: `https://api.clarity-markets.com/mcp`
