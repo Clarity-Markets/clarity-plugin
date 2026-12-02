@@ -1,0 +1,21 @@
+{
+  "name": "clarity",
+  "version": "1.0.0",
+  "description": "Institutional public-company financials, SEC filings, earnings transcripts, and corporate intelligence via Clarity MCP.",
+  "author": {
+    "name": "Clarity Markets",
+    "url": "https://www.clarity-markets.com"
+  },
+  "homepage": "https://www.clarity-markets.com",
+  "repository": "https://github.com/Clarity-Markets/clarity-plugin",
+  "extensions": {
+    "com.openai": {
+      "displayName": "Clarity",
+      "category": "Finance",
+      "privacyPolicyUrl": "https://www.clarity-markets.com/privacy",
+      "termsOfServiceUrl": "https://www.clarity-markets.com/terms",
+      "supportUrl": "https://www.clarity-markets.com/support",
+      "icon": "./assets/icon.png"
+    }
+  }
+}

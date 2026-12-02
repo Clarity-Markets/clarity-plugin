@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "clarity": {
+      "url": "https://api.clarity-markets.com/mcp"
+    }
+  }
+}
