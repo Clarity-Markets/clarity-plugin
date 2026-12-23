@@ -2,7 +2,7 @@
   "name": "clarity-markets",
   "owner": {
     "name": "Clarity Markets",
-    "url": "https://www.clarity-markets.com"
+    "url": "https://clarity-markets.com"
   },
   "plugins": [
     {
@@ -10,7 +10,7 @@
       "source": "./",
       "description": "Institutional public-company financials, SEC filings, earnings transcripts, and corporate intelligence via Clarity MCP.",
       "version": "1.0.0",
-      "homepage": "https://www.clarity-markets.com"
+      "homepage": "https://clarity-markets.com"
     }
   ]
 }

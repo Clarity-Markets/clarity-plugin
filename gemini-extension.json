@@ -1,0 +1,10 @@
+{
+  "name": "clarity",
+  "version": "1.0.0",
+  "description": "Institutional public-company financials, SEC filings, earnings transcripts, and corporate intelligence via Clarity MCP.",
+  "mcpServers": {
+    "clarity": {
+      "httpUrl": "https://api.clarity-markets.com/mcp"
+    }
+  }
+}
