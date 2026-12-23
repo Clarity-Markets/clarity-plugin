@@ -5,7 +5,7 @@ description: Post-earnings print review on a single ticker from Clarity MCP anch
 
 # Earnings Review
 
-- Read [`../references/conventions.md`](../references/conventions.md) before querying Clarity MCP or formatting output for the 35-tool parameter cheat-sheet (do **not** call `read_file` on `.json` tool schemas for documented parameters), Step 0 Skill Run reuse rules, spilled-file `read_file`-only hygiene (never `run_command`), `scratch/{track-slug}.md` checkpointing + `<1,500`-char `send_message` digests, exact unrounded `\$`-escaped figures, `mermaid` `xychart-beta` rules, institutional neutrality, Executive Summary rules, and `reports/` file delivery.
+- Read [`../../references/conventions.md`](../../references/conventions.md) before querying Clarity MCP or formatting output for the 35-tool parameter cheat-sheet (do **not** call `read_file` on `.json` tool schemas for documented parameters), Step 0 Skill Run reuse rules, spilled-file `read_file`-only hygiene (never `run_command`), `scratch/{track-slug}.md` checkpointing + `<1,500`-char `send_message` digests, exact unrounded `\$`-escaped figures, `mermaid` `xychart-beta` rules, institutional neutrality, Executive Summary rules, and `reports/` file delivery.
 - Read [`./references/deliverable-spec.md`](./references/deliverable-spec.md) before synthesizing the report for the required 11 Deliverable sections, table columns, chart placements, quote counts, and 2–4 sentence commentary bounds.
 
 ## Workflow
@@ -14,7 +14,7 @@ description: Post-earnings print review on a single ticker from Clarity MCP anch
 
 1. Normalize `{TICKER}` to uppercase (e.g., `NVDA`). Ask the user for a ticker before calling tools if none was provided.
 2. Execute the anchor batch in parallel: `get_fiscal_anchor(ticker=[TICKER])` (resolve `latest_reported_period` `(fiscal_year, fiscal_quarter)` and derive `{period_label}`, e.g., `Q4 FY2025`; if the user explicitly names a completed quarter, anchor `{period_label}` on that quarter after confirming availability), plus `get_overview(ticker=[TICKER])` & `get_price(ticker=[TICKER], timeframe="1y", interval="1wk", include_bars=False)` for market/valuation context.
-3. **Step 0 — Check & Reuse Recent Programmatic Skill Runs** (per [`../references/conventions.md`](../references/conventions.md) Section 2): Right after `get_fiscal_anchor`, call `list_skill_runs(ticker=[TICKER], skill_id="earnings_review")` (and optionally omit `skill_id` to check recent `earnings_preview` runs on `{TICKER}` to grade prior forecasts against actuals). If a completed run matches the target **Reported Fiscal Period** (`{period_label}`) and is within the **14-day** freshness window, fetch it via `get_skill_run(run_id=...)` and check `list_sec_filings` / `list_earnings_transcripts` after `completed_at`: reuse it directly (noting `completed_at` and `run_id`) if nothing newer landed, or run a targeted **delta update** fetching only new disclosures if filings/transcripts landed since `completed_at`. If the user explicitly asks to run anyway, honor their choice to either **(a) delta-update** from the prior Skill Run or **(b) generate a totally fresh** report.
+3. **Step 0 — Check & Reuse Recent Programmatic Skill Runs** (per [`../../references/conventions.md`](../../references/conventions.md) Section 2): Right after `get_fiscal_anchor`, call `list_skill_runs(ticker=[TICKER], skill_id="earnings_review")` (and optionally omit `skill_id` to check recent `earnings_preview` runs on `{TICKER}` to grade prior forecasts against actuals). If a completed run matches the target **Reported Fiscal Period** (`{period_label}`) and is within the **14-day** freshness window, fetch it via `get_skill_run(run_id=...)` and check `list_sec_filings` / `list_earnings_transcripts` after `completed_at`: reuse it directly (noting `completed_at` and `run_id`) if nothing newer landed, or run a targeted **delta update** fetching only new disclosures if filings/transcripts landed since `completed_at`. If the user explicitly asks to run anyway, honor their choice to either **(a) delta-update** from the prior Skill Run or **(b) generate a totally fresh** report.
 4. Check `latest_earnings_release` vs. `latest_financials`: when `latest_earnings_release` is ahead of `latest_financials`, keep `{period_label}` anchored on `latest_reported_period` and pass `latest_earnings_release.accession_number` to Tracks `1`, `2`, and `4`.
 5. Compute exact displayed bounds:
    - **Financial & guidance window (4–6 displayed quarters)**: `start_year = fiscal_year - 1`, `start_quarter = fiscal_quarter` (`5` quarters inclusive) paired with `include_derived=True`.
@@ -56,7 +56,7 @@ description: Post-earnings print review on a single ticker from Clarity MCP anch
 
 ### Step 3 — Read Scratchpads & Synthesize Deliverable
 
-Read all 4 `scratch/{track-slug}.md` files in parallel via `read_file`, review [`./references/deliverable-spec.md`](./references/deliverable-spec.md) and Sections 3–4 of [`../references/conventions.md`](../references/conventions.md), and assemble `# {TICKER} — {period_label} Earnings Review`:
+Read all 4 `scratch/{track-slug}.md` files in parallel via `read_file`, review [`./references/deliverable-spec.md`](./references/deliverable-spec.md) and Sections 3–4 of [`../../references/conventions.md`](../../references/conventions.md), and assemble `# {TICKER} — {period_label} Earnings Review`:
 
 1. **`## Executive Summary`** (**200–400 words**, strictly neutral, grounded solely in the Deliverable):
    - **Bottom Line**: 2-3 sentences stating the {period_label} headline print outcome, beat/miss vs. guidance, and key forward inflection.
@@ -68,7 +68,7 @@ Read all 4 `scratch/{track-slug}.md` files in parallel via `read_file`, review [
 
 ### Step 4 — Deliver Output
 
-Follow Section 5 of [`../references/conventions.md`](../references/conventions.md):
+Follow Section 5 of [`../../references/conventions.md`](../../references/conventions.md):
 
 - Save the combined document to `reports/{YYYYMMDDHHMMSS}-{TICKER}-earnings-review.md` (falling back to `./{YYYYMMDDHHMMSS}-{TICKER}-earnings-review.md` if directory creation fails, or rendering in chat if file-writing tools are unavailable).
 - When the user asks to export all phases or intermediate tracks, also write flat sibling files `{dir}/{YYYYMMDDHHMMSS}-{TICKER}-earnings-review-{track-slug}.md` (`financials`, `kpis-guidance`, `transcript`, `filings-insiders`) stamped with the identical `YYYYMMDDHHMMSS` timestamp.

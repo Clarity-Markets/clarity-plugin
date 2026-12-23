@@ -5,7 +5,7 @@ description: Pre-earnings preparation briefing on a single ticker from Clarity M
 
 # Earnings Prep
 
-- Read [`../references/conventions.md`](../references/conventions.md) before querying Clarity MCP or formatting output for the 35-tool parameter cheat-sheet (do **not** call `read_file` on `.json` tool schemas for documented parameters), Step 0 Skill Run reuse rules, spilled-file `read_file`-only hygiene (never `run_command`), `scratch/{track-slug}.md` checkpointing + `<1,500`-char `send_message` digests, exact unrounded `\$`-escaped figures, `mermaid` `xychart-beta` rules, institutional neutrality, Executive Summary rules, and `reports/` file delivery.
+- Read [`../../references/conventions.md`](../../references/conventions.md) before querying Clarity MCP or formatting output for the 35-tool parameter cheat-sheet (do **not** call `read_file` on `.json` tool schemas for documented parameters), Step 0 Skill Run reuse rules, spilled-file `read_file`-only hygiene (never `run_command`), `scratch/{track-slug}.md` checkpointing + `<1,500`-char `send_message` digests, exact unrounded `\$`-escaped figures, `mermaid` `xychart-beta` rules, institutional neutrality, Executive Summary rules, and `reports/` file delivery.
 - Read [`./references/deliverable-spec.md`](./references/deliverable-spec.md) before synthesizing the briefing for the required 11 Deliverable sections, forecast integration rules, chart placements, quote counts, and 2–4 sentence commentary bounds.
 
 ## Workflow
@@ -17,7 +17,7 @@ description: Pre-earnings preparation briefing on a single ticker from Clarity M
    - `get_fiscal_anchor(ticker=[TICKER])` — anchor `latest_reported_period` `(fiscal_year, fiscal_quarter)`, check post-`8-K` bridge status, and inspect `next_earnings`.
    - `get_earnings_calendar(ticker=[TICKER], status="upcoming")` — resolve scheduled release date, `time_of_day`, consensus-comparable Street `eps_estimate` / `revenue_estimate`, and confirm `{Target Period}` (`Q{target_quarter} FY{target_year}`).
    - `get_overview(ticker=[TICKER])` & `get_price(ticker=[TICKER], timeframe="1y", interval="1wk", include_bars=False)` — pull share price, 1Y return, 52W range & % off high, market cap, trailing/forward P/E, EV/EBITDA, dividend yield, average Street PT, and Buy/Hold/Sell dispersion for the Market & Valuation Snapshot.
-3. **Step 0 — Check & Reuse Recent Programmatic Skill Runs** (per [`../references/conventions.md`](../references/conventions.md) Section 2): Right after `get_fiscal_anchor`, call `list_skill_runs(ticker=[TICKER], skill_id="earnings_prep")` (and optionally omit `skill_id` to check recent `company_deep_dive` or `earnings_preview` runs on `{TICKER}` as supporting context). If a completed run matches the target upcoming period (`{Target Period}`) and is within the **14-day** freshness window, fetch it via `get_skill_run(run_id=...)` and check `list_sec_filings` / `list_earnings_transcripts` after `completed_at`: reuse it directly (noting `completed_at` and `run_id`) if nothing newer landed, or run a targeted **delta update** fetching only new disclosures if filings/transcripts landed since `completed_at`. If the user explicitly asks to run anyway, honor their choice to either **(a) delta-update** from the prior Skill Run or **(b) generate a totally fresh** report.
+3. **Step 0 — Check & Reuse Recent Programmatic Skill Runs** (per [`../../references/conventions.md`](../../references/conventions.md) Section 2): Right after `get_fiscal_anchor`, call `list_skill_runs(ticker=[TICKER], skill_id="earnings_prep")` (and optionally omit `skill_id` to check recent `company_deep_dive` or `earnings_preview` runs on `{TICKER}` as supporting context). If a completed run matches the target upcoming period (`{Target Period}`) and is within the **14-day** freshness window, fetch it via `get_skill_run(run_id=...)` and check `list_sec_filings` / `list_earnings_transcripts` after `completed_at`: reuse it directly (noting `completed_at` and `run_id`) if nothing newer landed, or run a targeted **delta update** fetching only new disclosures if filings/transcripts landed since `completed_at`. If the user explicitly asks to run anyway, honor their choice to either **(a) delta-update** from the prior Skill Run or **(b) generate a totally fresh** report.
 4. Set `start_year = fiscal_year - 1`, `start_quarter = fiscal_quarter` (`5` reported quarters inclusive) across quarter-bounded tools (`include_derived=True` on financial pulls; `target_start_year = fiscal_year - 1`, `target_end_year = fiscal_year + 1` on `get_company_guidance`).
 
 **Done when:** `(fiscal_year, fiscal_quarter)` anchor, post-`8-K` bridge check, `{Target Period}`, and exact displayed bounds are established.
@@ -64,7 +64,7 @@ Read all 4 `scratch/{track-slug}.md` files in parallel via `read_file` and const
 
 ### Step 4 — Synthesize Executive Summary & Earnings Prep Deliverable
 
-Review [`./references/deliverable-spec.md`](./references/deliverable-spec.md) and Sections 3–4 of [`../references/conventions.md`](../references/conventions.md), then assemble `# {TICKER} — {Target Period} Earnings Prep`:
+Review [`./references/deliverable-spec.md`](./references/deliverable-spec.md) and Sections 3–4 of [`../../references/conventions.md`](../../references/conventions.md), then assemble `# {TICKER} — {Target Period} Earnings Prep`:
 
 1. **`## Executive Summary`** (**200–400 words**, strictly neutral, grounded solely in the Deliverable):
    - **Bottom Line**: 2-3 sentences stating the release timing (when known), headline trading setup and recent estimate-revision momentum, key trajectory inflection, and primary expectation vs. guidance heading into the print.
@@ -76,7 +76,7 @@ Review [`./references/deliverable-spec.md`](./references/deliverable-spec.md) an
 
 ### Step 5 — Deliver Output
 
-Follow Section 5 of [`../references/conventions.md`](../references/conventions.md):
+Follow Section 5 of [`../../references/conventions.md`](../../references/conventions.md):
 
 - Save the combined document to `reports/{YYYYMMDDHHMMSS}-{TICKER}-earnings-prep.md` (falling back to `./{YYYYMMDDHHMMSS}-{TICKER}-earnings-prep.md` if directory creation fails, or rendering in chat if file-writing tools are unavailable).
 - When the user asks to export all phases or intermediate tracks, also write flat sibling files `{dir}/{YYYYMMDDHHMMSS}-{TICKER}-earnings-prep-{track-slug}.md` (`financials`, `kpis-guidance`, `transcripts`, `filings-catalysts`) and `{dir}/{YYYYMMDDHHMMSS}-{TICKER}-earnings-prep-predictions.md`.

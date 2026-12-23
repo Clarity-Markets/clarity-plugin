@@ -5,7 +5,7 @@ description: Initiation-style fundamental deep dive on a single ticker from Clar
 
 # Company Deep Dive
 
-- Read [`../references/conventions.md`](../references/conventions.md) before querying Clarity MCP or formatting output for the 35-tool parameter cheat-sheet (do **not** call `read_file` on `.json` tool schemas for documented parameters), Step 0 Skill Run reuse rules, spilled-file `read_file`-only hygiene (never `run_command`), `scratch/{track-slug}.md` checkpointing + `<1,500`-char `send_message` digests, exact unrounded `\$`-escaped figures, `mermaid` `xychart-beta` rules, institutional neutrality, Executive Summary rules, and `reports/` file delivery.
+- Read [`../../references/conventions.md`](../../references/conventions.md) before querying Clarity MCP or formatting output for the 35-tool parameter cheat-sheet (do **not** call `read_file` on `.json` tool schemas for documented parameters), Step 0 Skill Run reuse rules, spilled-file `read_file`-only hygiene (never `run_command`), `scratch/{track-slug}.md` checkpointing + `<1,500`-char `send_message` digests, exact unrounded `\$`-escaped figures, `mermaid` `xychart-beta` rules, institutional neutrality, Executive Summary rules, and `reports/` file delivery.
 - Read [`./references/deliverable-spec.md`](./references/deliverable-spec.md) before synthesizing the report for the required 14 Deliverable sections, table columns, chart placements, quote counts, and 2–4 sentence commentary bounds.
 
 ## Workflow
@@ -19,7 +19,7 @@ description: Initiation-style fundamental deep dive on a single ticker from Clar
    - `get_price(ticker=[TICKER], timeframe="1y", interval="1wk")` (or `include_bars=False` when only `summary` stats are needed) — compact 52-week `summary` (`latest_close`, `period_change_pct`, `period_high`, `period_low`, `avg_volume`) and weekly OHLCV context without fetching 252 daily bars.
    - `get_earnings_calendar(ticker=[TICKER], status="upcoming")` — next scheduled earnings date, `time_of_day`, and consensus-comparable Street estimates.
    - `screen_companies` (by `{TICKER}`'s industry/sector, sorted by `market_cap` desc, `limit=6`) + one batched `get_overview(ticker=[peer1, peer2, peer3, peer4])` — 3–4 direct public rivals (combining `screen_companies` with obvious primary direct rivals in adjacent industries or foreign ADRs, e.g., `GS`/`MS` for money-center banks, `NVO` for GLP-1 pharma, `COP` for oil majors) for the `Valuation & Scenario Analysis` peer-comps table.
-3. **Step 0 — Check & Reuse Recent Programmatic Skill Runs** (per [`../references/conventions.md`](../references/conventions.md) Section 2): Right after `get_fiscal_anchor`, call `list_skill_runs(ticker=[TICKER], skill_id="company_deep_dive")` (and optionally omit `skill_id` to check recent `earnings_review` or `earnings_prep` runs on `{TICKER}` as supporting context). If a completed run matches the target **Reported Fiscal Period** `(fiscal_year, fiscal_quarter)` and is within the **30-day** freshness window, fetch it via `get_skill_run(run_id=...)` and check `list_sec_filings` / `list_earnings_transcripts` after `completed_at`: reuse it directly (noting `completed_at` and `run_id`) if nothing newer landed, or run a targeted **delta update** fetching only new disclosures if filings/transcripts landed since `completed_at`. If the user explicitly asks to run anyway, honor their choice to either **(a) delta-update** from the prior Skill Run or **(b) generate a totally fresh** report.
+3. **Step 0 — Check & Reuse Recent Programmatic Skill Runs** (per [`../../references/conventions.md`](../../references/conventions.md) Section 2): Right after `get_fiscal_anchor`, call `list_skill_runs(ticker=[TICKER], skill_id="company_deep_dive")` (and optionally omit `skill_id` to check recent `earnings_review` or `earnings_prep` runs on `{TICKER}` as supporting context). If a completed run matches the target **Reported Fiscal Period** `(fiscal_year, fiscal_quarter)` and is within the **30-day** freshness window, fetch it via `get_skill_run(run_id=...)` and check `list_sec_filings` / `list_earnings_transcripts` after `completed_at`: reuse it directly (noting `completed_at` and `run_id`) if nothing newer landed, or run a targeted **delta update** fetching only new disclosures if filings/transcripts landed since `completed_at`. If the user explicitly asks to run anyway, honor their choice to either **(a) delta-update** from the prior Skill Run or **(b) generate a totally fresh** report.
 4. Compute exact displayed `start_year`/`start_quarter` bounds from `(fiscal_year, fiscal_quarter)`—passing `include_derived=True` on financial statement pulls so the server computes the 4-quarter YoY/TTM lookback internally:
    - **Core statement window (8–12 displayed quarters, Track `1A`)**: `start_year = fiscal_year - 2`, `start_quarter = 1` (`9–12` displayed quarters through `(fiscal_year, fiscal_quarter)`), paired with `display_tier="visible"` and `include_derived=True`.
    - **Segment, KPI & guidance window (exact 8 displayed quarters, Tracks `1B` & `2`)**: `start_year = fiscal_year - 1 if fiscal_quarter == 4 else fiscal_year - 2`, `start_quarter = (fiscal_quarter % 4) + 1` (`8` quarters inclusive, never 9), with `target_start_year = start_year, target_end_year = fiscal_year + 1` on `get_company_guidance`.
@@ -69,7 +69,7 @@ description: Initiation-style fundamental deep dive on a single ticker from Clar
 
 ### Step 3 — Read Scratchpads & Synthesize Deliverable
 
-Read all 5 `scratch/{track-slug}.md` files in parallel via `read_file`, review [`./references/deliverable-spec.md`](./references/deliverable-spec.md) and Sections 3–4 of [`../references/conventions.md`](../references/conventions.md), and assemble `# {TICKER} — Fundamental Deep Dive`:
+Read all 5 `scratch/{track-slug}.md` files in parallel via `read_file`, review [`./references/deliverable-spec.md`](./references/deliverable-spec.md) and Sections 3–4 of [`../../references/conventions.md`](../../references/conventions.md), and assemble `# {TICKER} — Fundamental Deep Dive`:
 
 1. **`## Executive Summary`** (**200–400 words**, strictly neutral, grounded solely in the Deliverable):
    - **Bottom Line**: 2-3 sentences stating the headline fundamental conclusion, key trajectory inflection, and primary business positioning.
@@ -81,7 +81,7 @@ Read all 5 `scratch/{track-slug}.md` files in parallel via `read_file`, review [
 
 ### Step 4 — Deliver Output
 
-Follow Section 5 of [`../references/conventions.md`](../references/conventions.md):
+Follow Section 5 of [`../../references/conventions.md`](../../references/conventions.md):
 
 - Save the combined document to `reports/{YYYYMMDDHHMMSS}-{TICKER}-company-deep-dive.md` (falling back to `./{YYYYMMDDHHMMSS}-{TICKER}-company-deep-dive.md` if directory creation fails, or rendering in chat if file-writing tools are unavailable).
 - When the user asks to export all phases or intermediate tracks, also write flat sibling files `{dir}/{YYYYMMDDHHMMSS}-{TICKER}-company-deep-dive-{track-slug}.md` (`core-statements`, `segments-footnotes`, `kpis-guidance`, `transcripts`, `filings-governance`) stamped with the identical `YYYYMMDDHHMMSS` timestamp.

@@ -5,7 +5,7 @@ description: Side-by-side institutional peer comparison across 3-5 public compan
 
 # Comparative Analysis
 
-- Read [`../references/conventions.md`](../references/conventions.md) before querying Clarity MCP or formatting output for the 35-tool parameter cheat-sheet (do **not** call `read_file` on `.json` tool schemas for documented parameters), Step 0 Skill Run reuse rules, spilled-file `read_file`-only hygiene (never `run_command`), `scratch/{track-slug}.md` checkpointing + `<1,500`-char `send_message` digests, exact unrounded `\$`-escaped figures, `mermaid` `xychart-beta` rules, institutional neutrality, Executive Summary rules, and `reports/` file delivery.
+- Read [`../../references/conventions.md`](../../references/conventions.md) before querying Clarity MCP or formatting output for the 35-tool parameter cheat-sheet (do **not** call `read_file` on `.json` tool schemas for documented parameters), Step 0 Skill Run reuse rules, spilled-file `read_file`-only hygiene (never `run_command`), `scratch/{track-slug}.md` checkpointing + `<1,500`-char `send_message` digests, exact unrounded `\$`-escaped figures, `mermaid` `xychart-beta` rules, institutional neutrality, Executive Summary rules, and `reports/` file delivery.
 - Read [`./references/deliverable-spec.md`](./references/deliverable-spec.md) before synthesizing the report for the required 10 Deliverable sections, parallel per-company table columns, bolded row leaders, multi-series chart placements, quote counts, and 2–4 sentence commentary bounds.
 
 ## Workflow
@@ -19,7 +19,7 @@ description: Side-by-side institutional peer comparison across 3-5 public compan
 3. Build `ALL_TICKERS = [ticker, *compare_tickers]` and issue the anchor calls in parallel:
    - `get_fiscal_anchor(ticker=ALL_TICKERS)` — resolve every company's `latest_reported_period` `(fiscal_year, fiscal_quarter)` and post-`8-K` bridge status in one batched call.
    - `get_overview(ticker=ALL_TICKERS)` — fetch `snake_case` baseline descriptions, sector/industry, `market_cap`, `pe_ratio`, and 52-week context across the peer group.
-4. **Step 0 — Check & Reuse Recent Programmatic Skill Runs** (per [`../references/conventions.md`](../references/conventions.md) Section 2): Right after `get_fiscal_anchor`, call `list_skill_runs(ticker=[TICKER], skill_id="comparative_analysis")` (and optionally omit `skill_id` to check recent `company_deep_dive` or `earnings_review` runs on `{TICKER}` and peers as supporting context). If a completed run matches the target **Reported Fiscal Period** across `ALL_TICKERS` and is within the **14-day** freshness window, fetch it via `get_skill_run(run_id=...)` and check `list_sec_filings` / `list_earnings_transcripts` after `completed_at`: reuse it directly (noting `completed_at` and `run_id`) if nothing newer landed, or run a targeted **delta update** fetching only new disclosures if filings/transcripts landed since `completed_at`. If the user explicitly asks to run anyway, honor their choice to either **(a) delta-update** from the prior Skill Run or **(b) generate a totally fresh** report.
+4. **Step 0 — Check & Reuse Recent Programmatic Skill Runs** (per [`../../references/conventions.md`](../../references/conventions.md) Section 2): Right after `get_fiscal_anchor`, call `list_skill_runs(ticker=[TICKER], skill_id="comparative_analysis")` (and optionally omit `skill_id` to check recent `company_deep_dive` or `earnings_review` runs on `{TICKER}` and peers as supporting context). If a completed run matches the target **Reported Fiscal Period** across `ALL_TICKERS` and is within the **14-day** freshness window, fetch it via `get_skill_run(run_id=...)` and check `list_sec_filings` / `list_earnings_transcripts` after `completed_at`: reuse it directly (noting `completed_at` and `run_id`) if nothing newer landed, or run a targeted **delta update** fetching only new disclosures if filings/transcripts landed since `completed_at`. If the user explicitly asks to run anyway, honor their choice to either **(a) delta-update** from the prior Skill Run or **(b) generate a totally fresh** report.
 5. Set `start_year = min(fiscal_year across ALL_TICKERS) - 1`, `start_quarter = 1` across quarter-bounded tools (`include_derived=True` on financial pulls; `target_start_year = min(fiscal_year across ALL_TICKERS) - 1`, `target_end_year = max(fiscal_year across ALL_TICKERS) + 1` on `get_company_guidance`).
 
 **Done when:** `{TICKER}`, `COMPARE_TICKERS`, `ALL_TICKERS = [ticker, *compare_tickers]`, per-company anchor quarters, and unified bounds are established.
@@ -58,7 +58,7 @@ description: Side-by-side institutional peer comparison across 3-5 public compan
 
 ### Step 3 — Read Scratchpads & Synthesize Deliverable
 
-Read all 4 `scratch/{track-slug}.md` files in parallel via `read_file`, review [`./references/deliverable-spec.md`](./references/deliverable-spec.md) and Sections 3–4 of [`../references/conventions.md`](../references/conventions.md), and assemble `# {TICKER} vs Peers — Comparative Analysis`:
+Read all 4 `scratch/{track-slug}.md` files in parallel via `read_file`, review [`./references/deliverable-spec.md`](./references/deliverable-spec.md) and Sections 3–4 of [`../../references/conventions.md`](../../references/conventions.md), and assemble `# {TICKER} vs Peers — Comparative Analysis`:
 
 1. **`## Executive Summary`** (**200–400 words**, strictly neutral, grounded solely in the Deliverable):
    - **Bottom Line**: 2-3 sentences stating the headline relative-positioning conclusion across {TICKER} and {COMPARE_TICKERS}.
@@ -70,7 +70,7 @@ Read all 4 `scratch/{track-slug}.md` files in parallel via `read_file`, review [
 
 ### Step 4 — Deliver Output
 
-Follow Section 5 of [`../references/conventions.md`](../references/conventions.md):
+Follow Section 5 of [`../../references/conventions.md`](../../references/conventions.md):
 
 - Save the combined document to `reports/{YYYYMMDDHHMMSS}-{TICKER}-comparative-analysis.md` using uppercase primary `{TICKER}` (falling back to `./{YYYYMMDDHHMMSS}-{TICKER}-comparative-analysis.md` if directory creation fails, or rendering in chat if file-writing tools are unavailable).
 - When the user asks to export all phases or intermediate tracks, also write flat sibling files `{dir}/{YYYYMMDDHHMMSS}-{TICKER}-comparative-analysis-{track-slug}.md` (`financials`, `kpis`, `guidance`, `transcripts`) stamped with the identical `YYYYMMDDHHMMSS` timestamp.

@@ -5,7 +5,7 @@ description: Daily ticker status briefing from Clarity MCP covering price action
 
 # Daily Briefing
 
-Read [`../references/conventions.md`](../references/conventions.md) before querying Clarity MCP or formatting output for the 35-tool parameter cheat-sheet (do **not** call `read_file` on `.json` tool schemas for documented parameters), Step 0 Skill Run reuse rules, spilled-file `read_file`-only hygiene (never `run_command`), exact unrounded `\$`-escaped figures, table completeness, institutional neutrality, the three-part Executive Summary, and `reports/` file delivery.
+Read [`../../references/conventions.md`](../../references/conventions.md) before querying Clarity MCP or formatting output for the 35-tool parameter cheat-sheet (do **not** call `read_file` on `.json` tool schemas for documented parameters), Step 0 Skill Run reuse rules, spilled-file `read_file`-only hygiene (never `run_command`), exact unrounded `\$`-escaped figures, table completeness, institutional neutrality, the three-part Executive Summary, and `reports/` file delivery.
 
 ## Workflow
 
@@ -21,7 +21,7 @@ Execute all bounded status lookups directly in the lead agent **without spawning
 
 1. **Orient & run date-bounded status checks in parallel**:
    - `get_fiscal_anchor(ticker=[TICKER])` — resolve `latest_reported_period` (`fiscal_year`, `fiscal_quarter`), check whether `latest_earnings_release` is ahead of `latest_financials`, and inspect `next_earnings`.
-   - **Step 0 — Check & Reuse Recent Programmatic Skill Runs** (per [`../references/conventions.md`](../references/conventions.md) Section 2): Right after `get_fiscal_anchor`, call `list_skill_runs(ticker=[TICKER], skill_id="daily_briefing")` (and optionally omit `skill_id` to check recent `earnings_review` or `company_deep_dive` runs on `{TICKER}` as supporting context). If a completed run matches the latest **Reported Fiscal Period** and current trading day and is within the **1-day** freshness window, fetch it via `get_skill_run(run_id=...)` and check `list_sec_filings` / `list_earnings_transcripts` after `completed_at`: reuse it directly (noting `completed_at` and `run_id`) if nothing newer landed, or run a targeted **delta update** fetching only new disclosures if filings/transcripts landed since `completed_at`. If the user explicitly asks to run anyway, honor their choice to either **(a) delta-update** from the prior Skill Run or **(b) generate a totally fresh** report.
+   - **Step 0 — Check & Reuse Recent Programmatic Skill Runs** (per [`../../references/conventions.md`](../../references/conventions.md) Section 2): Right after `get_fiscal_anchor`, call `list_skill_runs(ticker=[TICKER], skill_id="daily_briefing")` (and optionally omit `skill_id` to check recent `earnings_review` or `company_deep_dive` runs on `{TICKER}` as supporting context). If a completed run matches the latest **Reported Fiscal Period** and current trading day and is within the **1-day** freshness window, fetch it via `get_skill_run(run_id=...)` and check `list_sec_filings` / `list_earnings_transcripts` after `completed_at`: reuse it directly (noting `completed_at` and `run_id`) if nothing newer landed, or run a targeted **delta update** fetching only new disclosures if filings/transcripts landed since `completed_at`. If the user explicitly asks to run anyway, honor their choice to either **(a) delta-update** from the prior Skill Run or **(b) generate a totally fresh** report.
    - `get_overview(ticker=[TICKER])` — pull 52-week high/low (% off 52W high), market cap, trailing/forward P/E, dividend yield, average Street PT, and Street rating dispersion.
    - `get_price(ticker=[TICKER], timeframe="3m", limit=15)` — consume `summary` (`latest_close`, `period_change_abs`, `period_change_pct`, `period_high`, `period_low`, `avg_volume`) and recent daily OHLCV `bars` (compute relative volume vs. 3M avg).
    - `get_earnings_calendar(ticker=[TICKER], status="upcoming")` — check next scheduled earnings date, `time_of_day`, consensus-comparable Street `eps_estimate` / `revenue_estimate`, and calendar days away.
@@ -66,7 +66,7 @@ Keep the `Daily Briefing` Deliverable tight and non-redundant: **350–900 words
 
 ### Step 5 — Deliver Output
 
-Follow Section 5 of [`../references/conventions.md`](../references/conventions.md):
+Follow Section 5 of [`../../references/conventions.md`](../../references/conventions.md):
 
 - Save the combined document to `reports/{YYYYMMDDHHMMSS}-{TICKER}-daily-briefing.md` (falling back to `./{YYYYMMDDHHMMSS}-{TICKER}-daily-briefing.md` if directory creation fails, or rendering in chat if file-writing tools are unavailable; if the user requested intermediate outputs, also write `{dir}/{YYYYMMDDHHMMSS}-{TICKER}-daily-briefing-status-batch.md`).
 - Reply in chat with the three-part **Executive Summary** and a clickable Markdown link to the saved report file.
