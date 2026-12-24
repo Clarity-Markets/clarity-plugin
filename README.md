@@ -16,7 +16,7 @@ agy plugin install https://github.com/Clarity-Markets/clarity-plugin
 ### Claude Code
 ```bash
 /plugin marketplace add Clarity-Markets/clarity-plugin
-/plugin install clarity@clarity-markets
+/plugin install clarity-markets@clarity-markets
 ```
 *(Or connect MCP-only via CLI: `claude mcp add --transport http clarity https://api.clarity-markets.com/mcp`)*
 
