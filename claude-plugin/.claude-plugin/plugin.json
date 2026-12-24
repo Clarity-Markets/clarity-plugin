@@ -3,6 +3,7 @@
   "displayName": "Clarity Markets",
   "version": "1.0.0",
   "description": "Institutional public-company financials, SEC filings, earnings transcripts, and corporate intelligence via Clarity MCP.",
+  "icon": "./assets/icon.png",
   "author": {
     "name": "Clarity Markets",
     "url": "https://clarity-markets.com"
