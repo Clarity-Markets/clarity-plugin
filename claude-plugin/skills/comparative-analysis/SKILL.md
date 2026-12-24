@@ -5,7 +5,7 @@ description: Side-by-side institutional peer comparison across 3-5 public compan
 
 # Comparative Analysis
 
-- Read [`../../references/conventions.md`](../../references/conventions.md) before querying Clarity MCP or formatting output for the 35-tool parameter cheat-sheet (do **not** call `read_file` on `.json` tool schemas for documented parameters), Step 0 Skill Run reuse rules, spilled-file `read_file`-only hygiene (never `run_command`), `scratch/{track-slug}.md` checkpointing + `<1,500`-char `send_message` digests, exact unrounded currency figures, `mermaid` `xychart-beta` rules, institutional neutrality, Executive Summary rules, and `reports/` file delivery.
+- Read [`../../references/conventions.md`](../../references/conventions.md) before querying Clarity MCP or formatting output for the 35-tool parameter cheat-sheet (do **not** call `read_file` on MCP tool schema files for documented parameters), Step 0 Skill Run reuse rules, spilled-file `read_file`-only hygiene (never invoke terminal commands), `scratch/{track-slug}.md` checkpointing + `<1,500`-char `send_message` digests, exact unrounded currency figures, `mermaid` `xychart-beta` rules, institutional neutrality, Executive Summary rules, and `reports/` file delivery.
 - Read [`./references/deliverable-spec.md`](./references/deliverable-spec.md) before synthesizing the report for the required 10 Deliverable sections, parallel per-company table columns, bolded row leaders, multi-series chart placements, quote counts, and 2–4 sentence commentary bounds.
 
 ## Workflow
@@ -28,8 +28,8 @@ description: Side-by-side institutional peer comparison across 3-5 public compan
 
 - **Multi-ticker array batching**: Supply `ticker=ALL_TICKERS` (`[ticker, *compare_tickers]`) in single multi-ticker array calls across every track rather than repeating per-ticker round-trips.
 - **MCP-capable subagent fan-out**: Dispatch the 4 batched tracks (`financials`, `kpis`, `guidance`, `transcripts`) below in parallel **only when the host provides subagents that inherit `clarity` MCP tool access** (preferring a single parallel workflow barrier when available; never dispatch read-only codebase or filesystem explorer subagents that lack `clarity` MCP tools). Provide self-contained track briefs with `ALL_TICKERS`, per-company anchor periods, any post-`8-K` accession numbers, and `start_year`/`start_quarter` bounds to each subagent, instructing it to:
-  1. Call Clarity MCP tools directly using the inlined parameters—do **not** call `read_file` on lazy `.json` MCP tool schema files or re-read `SKILL.md`, `conventions.md`, or `deliverable-spec.md`.
-  2. Inspect any spilled tool output files strictly with `read_file` (`StartLine`/`EndLine` or `ByteOffset`—never shell `run_command`).
+  1. Call Clarity MCP tools directly using the inlined parameters—do **not** call `read_file` on lazy MCP tool schema files or re-read `SKILL.md`, `conventions.md`, or `deliverable-spec.md`.
+  2. Inspect any spilled tool output files strictly with `read_file` (`StartLine`/`EndLine` or `ByteOffset`—never invoke terminal commands).
   3. Checkpoint extracted Markdown tables, server-derived growth/margin/TTM/rollup cells, and verbatim attributed quotes in two bounded stages (`write_file` then `Append=True` / `edit_file`) to `scratch/{track-slug}.md` so no turn crosses the 5-minute prompt-cache TTL.
   4. Finish in a single turn by returning **only** the `scratch/{track-slug}.md` file path and a `<1,500`-character completion digest as the final reply (or calling `send_message` in the **same turn** as the final `write_file` when required by the host—never dumping full multi-table reports inline).
 - **Single-agent batched fallback**: When MCP-capable subagents are unavailable, execute the same 4 batched tracks (`financials`, `kpis`, `guidance`, `transcripts`) via parallelized MCP tool-call batches in the lead agent.

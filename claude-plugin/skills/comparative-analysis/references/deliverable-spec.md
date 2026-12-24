@@ -60,4 +60,4 @@ Present a structured side-by-side synthesis matrix (`| Dimension | {TICKER} | Pe
 
 ## 10. `## Key Takeaways`
 
-List **5–7** comparative, figure-cited bullets naming specific companies and exact differentials across growth, profitability, KPIs, balance sheet, and forward guidance (e.g., `{TICKER} leads on revenue growth at 28.4% YoY vs. 15.1% and 12.0%, while Peer X holds $5,507M net cash`).
+List **5–7** comparative, figure-cited bullets naming specific companies and exact differentials across growth, profitability, KPIs, balance sheet, and forward guidance (e.g., `{TICKER} leads on revenue growth at 28.4% YoY vs. 15.1% and 12.0%, while Peer X holds USD 5,507M net cash`).

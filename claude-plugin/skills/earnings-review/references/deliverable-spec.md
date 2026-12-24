@@ -49,7 +49,7 @@ Organize call insights thematically rather than by speaker across four subheadin
 
 ## 9. `## Insider Transactions`
 
-- **Table**: Recent discretionary open-market `Bought`/`Sold` trades (`is_tax_withholding=False`) and executive option exercises (`Insider | Title | Date | Type | Shares | Price | Value | 10b5-1` from `is_10b5_1`, deduplicating companion Form 4 Table I + Table II option-exercise rows), backed by `Page.summary` (`include_summary=True`) while summarizing routine `$0` RSU awards/gifts and `is_tax_withholding` sell-to-cover dispositions concisely in 1–2 rollup sentences—or state in one explicit sentence when zero insider transactions were reported in the window.
+- **Table**: Recent discretionary open-market `Bought`/`Sold` trades (`is_tax_withholding=False`) and executive option exercises (`Insider | Title | Date | Type | Shares | Price | Value | 10b5-1` from `is_10b5_1`, deduplicating companion Form 4 Table I + Table II option-exercise rows), backed by `Page.summary` (`include_summary=True`) while summarizing routine zero-dollar RSU awards/gifts and `is_tax_withholding` sell-to-cover dispositions concisely in 1–2 rollup sentences—or state in one explicit sentence when zero insider transactions were reported in the window.
 - **Commentary (1–2 sentences)**: Note factually whether activity reflects routine Rule `10b5-1` plan sales, mandatory tax-withholding sell-to-cover dispositions, clustered discretionary selling, or open-market insider purchases.
 
 ## 10. `## Key Risks & Watch Items`

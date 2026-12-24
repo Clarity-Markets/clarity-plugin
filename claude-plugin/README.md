@@ -1,21 +1,10 @@
 # Clarity Markets Plugin for Claude
 
-Official Claude plugin connecting Claude and Claude Code to Clarity Markets' remote MCP server (`https://api.clarity-markets.com/mcp`) over Streamable HTTP with OAuth 2.0 sign-in.
+Official Claude plugin connecting Claude to Clarity Markets' remote MCP server (`https://api.clarity-markets.com/mcp`) over Streamable HTTP with OAuth 2.0 sign-in.
 
 ## Overview
 
 Clarity Markets provides institutional-grade, read-only public-company financial data and corporate intelligence through 35 structured MCP tools covering standardized and as-reported quarterly financials, SEC filings (`10-K`, `10-Q`, `8-K`, `DEF 14A`, `SC 13D`/`13G`, `13F-HR`), earnings call transcripts, operating KPIs, management guidance vs. actuals, corporate governance, executive compensation, and Form 4 insider transactions.
-
-## Install
-
-### Claude Directory
-Install **Clarity Markets** directly from the Claude plugin directory and sign in via Clarity OAuth when prompted.
-
-### Claude Code Marketplace
-```bash
-/plugin marketplace add Clarity-Markets/clarity-plugin
-/plugin install clarity-markets@clarity-markets
-```
 
 ## Bundled Research Skills
 
@@ -29,9 +18,9 @@ This plugin bundles five institutional equity research skills under `skills/`:
 | `comparative-analysis` | Side-by-side institutional peer comparison across 3-5 public companies covering standardized financials, growth and margin trajectories, KPIs, balance sheet health, guidance credibility, and transcript themes. | "Compare MSFT against AMZN, GOOGL, and ORCL" |
 | `company-deep-dive` | Initiation-style fundamental deep dive covering 8-12 quarter core statements, 8-quarter segments and footnotes, operating KPIs, margin evolution, capital allocation, governance, guidance track record, and 10-K risks. | "Run a company deep dive on NVDA" |
 
-## Verify Connection
+## Getting Started
 
-After installing and approving Clarity OAuth in your browser, ask Claude:
+Enable **Clarity Markets** from the Claude plugin directory and sign in via Clarity OAuth when prompted. Once connected, verify your account status by asking Claude:
 
 > *"Check my Clarity account status using the `me` tool."*
 

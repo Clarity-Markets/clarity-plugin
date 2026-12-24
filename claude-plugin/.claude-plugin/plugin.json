@@ -19,6 +19,5 @@
     "equities",
     "investing"
   ],
-  "mcpServers": "./.mcp.json",
   "skills": "./skills/"
 }
