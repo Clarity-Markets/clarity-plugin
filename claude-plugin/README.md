@@ -1,14 +1,14 @@
 # Clarity Markets Plugin for Claude
 
-Official Claude plugin connecting Claude to Clarity Markets' remote MCP server (`https://api.clarity-markets.com/mcp`) over Streamable HTTP with OAuth 2.0 sign-in.
+Official Clarity Markets plugin providing institutional-grade, read-only public-company financials, SEC filings, earnings call transcripts, and corporate intelligence in Claude via Clarity's remote MCP server.
 
 ## Overview
 
-Clarity Markets provides institutional-grade, read-only public-company financial data and corporate intelligence through 35 structured MCP tools covering standardized and as-reported quarterly financials, SEC filings (`10-K`, `10-Q`, `8-K`, `DEF 14A`, `SC 13D`/`13G`, `13F-HR`), earnings call transcripts, operating KPIs, management guidance vs. actuals, corporate governance, executive compensation, and Form 4 insider transactions.
+Clarity Markets exposes 35 structured MCP tools covering standardized and as-reported quarterly financials, SEC filings (`10-K`, `10-Q`, `8-K`, `DEF 14A`, `SC 13D`/`13G`, `13F-HR`), earnings call transcripts, operating KPIs, management guidance vs. actuals, corporate governance, executive compensation, and Form 4 insider transactions.
 
 ## Bundled Research Skills
 
-This plugin bundles five institutional equity research skills under `skills/`:
+This plugin includes five institutional equity research skills:
 
 | Skill | What It Covers | Example Prompt |
 |---|---|---|
@@ -18,10 +18,10 @@ This plugin bundles five institutional equity research skills under `skills/`:
 | `comparative-analysis` | Side-by-side institutional peer comparison across 3-5 public companies covering standardized financials, growth and margin trajectories, KPIs, balance sheet health, guidance credibility, and transcript themes. | "Compare MSFT against AMZN, GOOGL, and ORCL" |
 | `company-deep-dive` | Initiation-style fundamental deep dive covering 8-12 quarter core statements, 8-quarter segments and footnotes, operating KPIs, margin evolution, capital allocation, governance, guidance track record, and 10-K risks. | "Run a company deep dive on NVDA" |
 
-## Getting Started
+## Account Status & Billing
 
-Enable **Clarity Markets** from the Claude plugin directory and sign in via Clarity OAuth when prompted. Once connected, verify your account status by asking Claude:
+Clarity Markets provides read-only public-company market and filing data for authenticated Clarity accounts and does not execute trades or provide personalized investment advice. You can check your active account status anytime by asking Claude:
 
 > *"Check my Clarity account status using the `me` tool."*
 
-Manage your account, plans, and connected clients at [clarity-markets.com/account/profile/billing](https://clarity-markets.com/account/profile/billing).
+Manage your account, plans, and billing at [clarity-markets.com/account/profile/billing](https://clarity-markets.com/account/profile/billing).
