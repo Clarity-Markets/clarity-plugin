@@ -10,14 +10,95 @@
   "homepage": "https://clarity-markets.com",
   "repository": "https://github.com/Clarity-Markets/clarity-plugin",
   "license": "Apache-2.0",
+  "keywords": [
+    "finance",
+    "financials",
+    "sec-filings",
+    "earnings",
+    "equities",
+    "investing"
+  ],
   "extensions": {
     "com.openai": {
-      "displayName": "Clarity",
-      "category": "Finance",
-      "privacyPolicyUrl": "https://clarity-markets.com/privacy",
-      "termsOfServiceUrl": "https://clarity-markets.com/terms",
-      "supportUrl": "https://clarity-markets.com/support",
-      "icon": "./assets/icon.png"
+      "interface": {
+        "displayName": "Clarity",
+        "shortDescription": "Institutional equity research",
+        "longDescription": "Clarity connects ChatGPT and Codex to Clarity Markets' remote MCP server for institutional public-company research. Query standardized and as-reported quarterly financials, SEC filings (10-K, 10-Q, 8-K, DEF 14A), earnings call transcripts, operating KPIs, management guidance vs. actuals, corporate governance, institutional ownership, and insider transactions, paired with five reusable research skills: daily-briefing, earnings-prep, earnings-review, comparative-analysis, and company-deep-dive. Clarity provides read-only public-company market and filing data for authenticated Clarity accounts and does not execute trades or provide personalized investment advice.",
+        "developerName": "Clarity Markets",
+        "category": "Finance",
+        "capabilities": [
+          "Search SEC filings",
+          "Read company financials",
+          "Analyze earnings transcripts",
+          "Track guidance and KPIs"
+        ],
+        "websiteURL": "https://clarity-markets.com",
+        "supportURL": "https://clarity-markets.com/support",
+        "privacyPolicyURL": "https://clarity-markets.com/privacy",
+        "termsOfServiceURL": "https://clarity-markets.com/terms",
+        "defaultPrompt": [
+          "Give me a daily briefing on AAPL",
+          "Run an earnings review on AVGO's latest quarter",
+          "Compare MSFT against AMZN, GOOGL, and ORCL"
+        ],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Fetch company overview, latest stock price, and upcoming earnings date",
+              "prompt": "Give me a quick overview, current stock price, and next earnings date for AAPL.",
+              "tools_triggered": "get_overview, get_price, get_earnings_calendar",
+              "expected_behavior": "Returns Apple's company profile and valuation overview, recent price summary, and next scheduled earnings date with consensus estimates."
+            },
+            {
+              "description": "Retrieve standardized quarterly financial statements",
+              "prompt": "Pull Microsoft's last four quarters of standardized income statement financials including revenue, operating income, and diluted EPS.",
+              "tools_triggered": "get_fiscal_anchor, get_standardized_financials",
+              "expected_behavior": "Anchors Microsoft's latest reported fiscal quarter and returns a four-quarter standardized income statement summary with revenue, operating income, and diluted EPS."
+            },
+            {
+              "description": "Check company KPIs and management guidance vs. actuals",
+              "prompt": "Show NVDA's recent operating KPIs and how actual results compared against management guidance.",
+              "tools_triggered": "get_fiscal_anchor, get_company_kpis, get_company_guidance",
+              "expected_behavior": "Returns NVIDIA's reported operating KPIs and a comparison of historical guided ranges versus actual reported results."
+            },
+            {
+              "description": "Search SEC filings and read earnings call commentary",
+              "prompt": "What did AMZN management say about AWS demand and margins on their latest earnings call, and what recent 8-K or 10-Q filings were submitted?",
+              "tools_triggered": "get_fiscal_anchor, get_earnings_transcript, list_sec_filings",
+              "expected_behavior": "Retrieves excerpts from Amazon's latest earnings call transcript addressing AWS demand and margins alongside recent SEC filings."
+            },
+            {
+              "description": "Review recent non-routine insider transactions",
+              "prompt": "Show recent open-market insider buys or sells for COST over the last 90 days.",
+              "tools_triggered": "get_insider_transactions",
+              "expected_behavior": "Returns recent non-routine Form 4 insider transactions for Costco, noting trade dates, insider titles, share counts, and values."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unsupported brokerage trade execution",
+              "prompt": "Buy 50 shares of AAPL at market price in my brokerage account."
+            },
+            {
+              "description": "Unrelated non-financial request outside plugin scope",
+              "prompt": "Book a round-trip flight from San Francisco to New York next Tuesday."
+            },
+            {
+              "description": "Private company financials not covered by public SEC filings",
+              "prompt": "Pull the latest 10-Q SEC filing and quarterly GAAP income statement for a private local bakery that is not publicly traded."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin provides read-only public-company financial data and does not sell products or process payments inside ChatGPT."
+      },
+      "publication": {
+        "release_notes": "Initial release connecting Clarity MCP (standardized financials, SEC filings, earnings transcripts, KPIs, guidance, governance, and insider transactions) with five institutional equity research skills."
+      }
     }
   }
 }
