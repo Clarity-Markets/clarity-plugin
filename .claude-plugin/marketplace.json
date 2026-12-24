@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "clarity-markets",
-      "source": "./",
+      "source": "./claude-plugin",
       "description": "Institutional public-company financials, SEC filings, earnings transcripts, and corporate intelligence via Clarity MCP.",
       "version": "1.0.0",
       "homepage": "https://clarity-markets.com"

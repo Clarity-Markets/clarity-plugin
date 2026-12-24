@@ -1,6 +1,6 @@
 # Fundamental Deep Dive — Deliverable Section Specification
 
-Blueprint for the 14 Deliverable sections placed immediately after `# {TICKER} — Fundamental Deep Dive` and `## Executive Summary`. Apply all precision, completeness, chart, and neutrality rules from [`../../references/conventions.md`](../../references/conventions.md).
+Blueprint for the 14 Deliverable sections placed immediately after `# {TICKER} — Fundamental Deep Dive` and `## Executive Summary`. Apply all precision, completeness, chart, and neutrality rules from [`../../../references/conventions.md`](../../../references/conventions.md).
 
 ## 1. `## Company Overview & Business Model`
 

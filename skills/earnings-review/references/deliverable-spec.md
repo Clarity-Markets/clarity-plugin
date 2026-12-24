@@ -1,6 +1,6 @@
 # Earnings Review — Deliverable Section Specification
 
-Blueprint for the 11 Deliverable sections placed immediately after `# {TICKER} — {period_label} Earnings Review` and `## Executive Summary`. Apply all precision, completeness, chart, and neutrality rules from [`../../references/conventions.md`](../../references/conventions.md).
+Blueprint for the 11 Deliverable sections placed immediately after `# {TICKER} — {period_label} Earnings Review` and `## Executive Summary`. Apply all precision, completeness, chart, and neutrality rules from [`../../../references/conventions.md`](../../../references/conventions.md).
 
 ## 1. `## Quarter Summary`
 

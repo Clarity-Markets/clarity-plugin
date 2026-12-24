@@ -1,6 +1,6 @@
 # Comparative Analysis — Deliverable Section Specification
 
-Blueprint for the 10 Deliverable sections placed immediately after `# {TICKER} vs Peers — Comparative Analysis` and `## Executive Summary`. Apply all precision, completeness, chart, and neutrality rules from [`../../references/conventions.md`](../../references/conventions.md). Use parallel per-company columns (`| Metric | {TICKER} | Peer 1 | Peer 2 | ... |`) in all comparative tables and format the leader in each quantitative metric row in **bold**.
+Blueprint for the 10 Deliverable sections placed immediately after `# {TICKER} vs Peers — Comparative Analysis` and `## Executive Summary`. Apply all precision, completeness, chart, and neutrality rules from [`../../../references/conventions.md`](../../../references/conventions.md). Use parallel per-company columns (`| Metric | {TICKER} | Peer 1 | Peer 2 | ... |`) in all comparative tables and format the leader in each quantitative metric row in **bold**.
 
 ## 1. `## Company Profiles`
 

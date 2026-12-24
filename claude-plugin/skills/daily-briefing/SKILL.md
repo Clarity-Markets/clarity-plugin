@@ -1,0 +1,72 @@
+---
+name: daily-briefing
+description: Daily ticker status briefing from Clarity MCP covering price action, upcoming earnings countdown, 7-14 day SEC filings and 8-K events, insider trades, guidance updates, and a 2-quarter financial snapshot. Use for morning status checks, watchlist monitoring, or checking what happened recently on a stock.
+---
+
+# Daily Briefing
+
+Read [`../../references/conventions.md`](../../references/conventions.md) before querying Clarity MCP or formatting output for the 35-tool parameter cheat-sheet (do **not** call `read_file` on `.json` tool schemas for documented parameters), Step 0 Skill Run reuse rules, spilled-file `read_file`-only hygiene (never `run_command`), exact unrounded currency figures, table completeness, institutional neutrality, the three-part Executive Summary, and `reports/` file delivery.
+
+## Workflow
+
+### Step 1 — Resolve Ticker
+
+Normalize `{TICKER}` to uppercase (e.g., `AAPL`). Ask the user for a ticker before calling tools if none was provided.
+
+**Done when:** Single uppercase `{TICKER}` is confirmed.
+
+### Step 2 — Anchor Fiscal Period, Check Recent Skill Runs (Step 0) & Execute Parallel Status Lookups (Zero Subagents)
+
+Execute all bounded status lookups directly in the lead agent **without spawning subagents** to minimize startup latency:
+
+1. **Orient & run date-bounded status checks in parallel**:
+   - `get_fiscal_anchor(ticker=[TICKER])` — resolve `latest_reported_period` (`fiscal_year`, `fiscal_quarter`), check whether `latest_earnings_release` is ahead of `latest_financials`, and inspect `next_earnings`.
+   - **Step 0 — Check & Reuse Recent Programmatic Skill Runs** (per [`../../references/conventions.md`](../../references/conventions.md) Section 2): Right after `get_fiscal_anchor`, call `list_skill_runs(ticker=[TICKER], skill_id="daily_briefing")` (and optionally omit `skill_id` to check recent `earnings_review` or `company_deep_dive` runs on `{TICKER}` as supporting context). If a completed run matches the latest **Reported Fiscal Period** and current trading day and is within the **1-day** freshness window, fetch it via `get_skill_run(run_id=...)` and check `list_sec_filings` / `list_earnings_transcripts` after `completed_at`: reuse it directly (noting `completed_at` and `run_id`) if nothing newer landed, or run a targeted **delta update** fetching only new disclosures if filings/transcripts landed since `completed_at`. If the user explicitly asks to run anyway, honor their choice to either **(a) delta-update** from the prior Skill Run or **(b) generate a totally fresh** report.
+   - `get_overview(ticker=[TICKER])` — pull 52-week high/low (% off 52W high), market cap, trailing/forward P/E, dividend yield, average Street PT, and Street rating dispersion.
+   - `get_price(ticker=[TICKER], timeframe="3m", limit=15)` — consume `summary` (`latest_close`, `period_change_abs`, `period_change_pct`, `period_high`, `period_low`, `avg_volume`) and recent daily OHLCV `bars` (compute relative volume vs. 3M avg).
+   - `get_earnings_calendar(ticker=[TICKER], status="upcoming")` — check next scheduled earnings date, `time_of_day`, consensus-comparable Street `eps_estimate` / `revenue_estimate`, and calendar days away.
+   - `list_sec_filings(ticker=[TICKER], start_date="YYYY-MM-DD", include_amendments=True, limit=25)` — filter `filed_at` directly over the last 14 calendar days across periodic/FPI (`10-K`/`10-Q`/`20-F`/`40-F`/`6-K`), `8-K`/`8-K/A`, proxy, `NT` late-filing notices, `SC 13D`/`13G`, and capital-markets/M&A filings (`S-3`/`S-3ASR`/`S-4`/`424B5`/`SC TO`/`SC 14D9`; note `metadata_only` forms return `content_available=False` and `edgar_index_url` on `get_sec_filing`).
+   - `get_insider_transactions(ticker=[TICKER], start_date="YYYY-MM-DD", include_summary=True, exclude_routine=True, role_filter="all", limit=25)` — pull non-routine insider trades filed in the last 14 calendar days (`date_field="filing_date"`, filtering `is_tax_withholding=True` and routine awards server-side) alongside full-window `Page.summary` (`tax_withholding_count`, `tax_withholding_value`).
+   - **Optional host web search**: When available, run one focused query on `{TICKER}` covering the last 7–14 days; when unavailable, proceed from Clarity MCP disclosures and state in one explicit sentence under `## Recent Activity` that external news was not surveyed.
+2. **Pull exact anchor-bounded `2Q` financials, guidance & 8-K categories in parallel** once `(fiscal_year, fiscal_quarter)` is resolved:
+   - Compute the strictly `2Q` displayed window: `start_year = fiscal_year - 1, start_quarter = 4` when `fiscal_quarter == 1` else `start_year = fiscal_year, start_quarter = fiscal_quarter - 1`.
+   - `get_standardized_financials(ticker=[TICKER], statement_type=["income_statement"], series="quarterly", include_derived=True, start_year=..., start_quarter=...)` (supplementing with `get_mapped_financials(ticker=[TICKER], statement_type=["income_statement"], series="quarterly", display_tier="core", include_derived=True, start_year=..., start_quarter=...)` when company-reported labels help, plus 1 lightweight `get_company_kpis(ticker=[TICKER], start_year=..., start_quarter=...)` call to surface 1–2 signature sector KPIs such as Backlog, Membership Fee Income/comps, Production kboed, CET1/ROTCE, or MCR).
+   - `get_company_guidance(ticker=[TICKER], start_year=fiscal_year - 1, start_quarter=1, target_start_year=fiscal_year - 1, target_end_year=fiscal_year + 1)` (with optional `target_start_quarter`/`target_end_quarter` and `target_period_kind="quarter"|"annual"`, consuming `midpoint`, `beat_miss_abs`, `beat_miss_pct`, `filed_at`).
+   - `get_eight_k_categories(ticker=[TICKER], start_year=..., start_quarter=...)`.
+
+**Done when:** Fiscal anchor, price `summary` + recent `bars`, upcoming earnings, 14-day filings and 8-K categories, 14-day insider filings + `Page.summary`, standing guidance, strictly `2Q` financials (`include_derived=True`), and external news status are gathered.
+
+### Step 3 — Inspect Material Recent Filings & Post-8-K Bridge Conditionally
+
+Inspect any spilled tool responses strictly via `read_file` (`StartLine`/`EndLine` or `ByteOffset`—never `run_command`):
+
+- **Post-8-K bridge (`latest_earnings_release` ahead of `latest_financials`)**: Bridge headline actuals via `get_earnings_calendar(ticker=[TICKER], status="reported")` (`revenue_surprise_pct`, `eps_surprise_pct`), `get_company_kpis(ticker=[TICKER], is_gaap=True, start_year=fiscal_year, start_quarter=fiscal_quarter)`, and `search_sec_filings(ticker=[TICKER], accession_number=..., scope="exhibits", search_text=..., limit=6, max_chars_per_hit=7000)` / `get_sec_filing(accession_number=..., include_exhibits=True, exhibits=[...], start_char=0, max_chars=20000)` (set `start_char`/`max_chars` without `exhibits` when slicing a primary `10-K`/`10-Q`/`DEF 14A` body (`main.md`), and set `include_exhibits=True, exhibits=[...]`—inspecting `exhibit_index` (`document` and `char_count`) or chunk `doc=` headers first because exhibit filenames vary across filers (`EX-99.htm`, `EX-99.1.htm`, `EX-99.2.htm`)—whenever slicing a Filing Exhibit (`exhibits=[...]` omits `main.md`, while slicing without `exhibits` omits exhibits)).
+- **Filing dated within the last 14 calendar days**: Prefer ONE consolidated `search_sec_filings(ticker=[TICKER], accession_number=..., scope="all", search_text="material agreement acquisition restructuring dividend guidance officer director", limit=3, max_chars_per_hit=7000)` call for large periodic/event filings (`10-Q`/`10-K`/long `8-K`), and cap `get_sec_filing(accession_number=..., start_char=0, max_chars=12000)` to at most 1–2 concise filings (set `start_char`/`max_chars` without `exhibits` when slicing a primary `10-K`/`10-Q`/`DEF 14A` body (`main.md`), and set `include_exhibits=True, exhibits=[...]`—inspecting `exhibit_index` (`document` and `char_count`) or chunk `doc=` headers first because exhibit filenames vary across filers (`EX-99.htm`, `EX-99.1.htm`, `EX-99.2.htm`)—whenever slicing a Filing Exhibit (`exhibits=[...]` omits `main.md`, while slicing without `exhibits` omits exhibits)).
+- **Zero filings in the last 14 calendar days**: Skip full-filing fetches and cite the most recent filing date from `get_fiscal_anchor`.
+
+**Done when:** Any post-`8-K` headline gap is bridged and 14-day filings are extracted (or absence confirmed).
+
+### Step 4 — Synthesize Executive Summary & Daily Briefing Deliverable
+
+Keep the `Daily Briefing` Deliverable tight and non-redundant: **350–900 words** total (**300–450 words** on quiet days), preceded immediately below `# {TICKER} — Daily Briefing` by a **100–200 word** three-part `## Executive Summary`:
+
+- `# {TICKER} — Daily Briefing`
+1. **`## Executive Summary`** (**100–200 words**, strictly neutral, grounded solely in the Deliverable):
+   - **Bottom Line**: 2-3 sentences stating immediate status, price/event activity, and whether anything material requires attention today.
+   - **Headline Metrics**: Compact Markdown table (5-7 rows max, zero `N/A` rows) displaying decisive institutional metrics: Close & 1D % (with rel. volume and 52W % off high), Market Cap / Fwd P/E (when available), Next Earnings & Consensus (`$130.05B` rev / `$2.87` EPS), and latest quarter sector-native headline figures (Revenue, Op. Margin or Net Margin/CET1/MCR, Diluted EPS).
+   - **Key Takeaways / Watch Items**: 3–5 tight, data-cited bullets providing 3 crisp 1-line status signals (tape/macro driver, filing/insider status, and headline fundamental/KPI signal) without duplicating the dated Action Items verbatim.
+- `## Status`: 2–3 sentence **Tape, Valuation & Peer Context** snapshot focused strictly on market action (latest close, daily `$` and `%` change, intraday range, volume in millions + relative volume vs. 3M avg e.g. `294.2M / 1.40x avg`, 3M return, 52W range / % off 52W high, market cap, forward P/E, Street consensus PT/rating dispersion from anchor overview, and 1D/recent performance vs. sector benchmark & pure-play peers when available)—do NOT repeat the 8-K/news bullets already summarized in Bottom Line and Recent Activity.
+- `## Recent Activity`: Markdown table (`Date | Type | Description | Significance`) of SEC filings, 8-K categories, non-routine insider moves (omit routine zero-dollar RSU/tax Form 4s already covered under Insider Activity), guidance revisions, analyst rating/PT changes (with exact old→new rating and PT), and verified external news over the last 7–14 days (preferring Tier-1/primary outlets over low-tier syndicators). Write `"No material activity in the last 7–14 days."` (citing the most recent filing date) when quiet, and append one explicit sentence when external web news was not surveyed.
+- `## Earnings Calendar`: Next expected earnings report date (session timing only if disclosed, otherwise omit raw field names), exact calendar days away, and Street consensus estimates formatted cleanly (`$130.05B` revenue, `$2.87` EPS—never raw 12-digit integers; flag if consensus EPS reflects seasonality or GAAP vs. adjusted basis). Flag prominently with key watch items when within 14 days; state in one sentence when no upcoming date is listed.
+- `## Financial Snapshot`: Compact 2-quarter **sector-adaptive** Markdown table with `QoQ %` and `YoY %` changes (populating margin QoQ bps cells where calculable, NEVER printing `N/A` rows for metrics that do not exist in the sector): standard companies show Revenue, Operating Income, Net Income, Diluted EPS, Gross Margin %, Operating Margin %; **Banks / Financials** show Total Revenue, Net Interest Income (NII), Pretax Income, Net Income, Diluted EPS, Net Margin %; **Managed Care / Insurers** omit Gross Margin % and show Revenue, Operating Income, Net Income, Diluted EPS, Operating Margin %. Pair with 1–2 sentences characterizing trajectory and surfacing **1–2 signature sector KPIs** (e.g., Backlog for A&D, Membership Fee Income / comp traffic & ticket for Retail, Production kboed for Energy, CET1 / ROTCE for Banks, MCR for Managed Care), footnoting any fiscal-calendar week-count distortion (e.g., 16-week vs. 12-week quarters) or anomalous ratios (`Operating Margin > Gross Margin` or `>100% YoY` lapping prior-year charges). Use clean institutional English—never leak `shares_basis`, `q_standalone`, or raw `snake_case` keys.
+- `## Insider Activity`: Markdown table of last-14-day non-routine open-market `Bought`/`Sold` trades and executive option exercises (`Insider | Title | Date | Type | Shares | Price | Value | 10b5-1`, collapsing multiple same-day Rule 10b5-1 tranches by the same insider into one weighted-average row with 2-decimal share price and deduplicating Table I + Table II option-exercise pairs) backed by the full-window summary—summarizing routine zero-dollar RSU awards/gifts and mandatory tax-withholding dispositions concisely in 1–2 rollup sentences, and flagging open-market buys, clustered selling by 3+ insiders, discretionary vs. Rule 10b5-1 trades, or unusually large transactions; or write `"No insider transactions in the last 14 days."`
+- `## Action Items`: 1–3 concrete, dated **Upcoming Catalysts & Watch Items** requiring attention today or this week (imminent earnings/investor-day checkpoints, regulatory comment deadlines, model updates on specific guidance levers, or notable insider trades—distinct from Executive Summary Key Takeaways), or `"No action items — routine day."`
+
+**Done when:** Every required section is present with institutional escaped-currency formatting (`$130.05B`, `294.2M / 1.40x avg`, `$130.84`—never raw 12-digit integers or schema jargon), sector-inapplicable `N/A` rows are omitted, all calculable QoQ/YoY/margin cells are populated, prose stays strictly neutral within the 100–200 word Executive Summary and 350–900 word Deliverable bounds, and every non-applicable disclosure is accounted for in one sentence.
+
+### Step 5 — Deliver Output
+
+Follow Section 5 of [`../../references/conventions.md`](../../references/conventions.md):
+
+- Save the combined document to `reports/{YYYYMMDDHHMMSS}-{TICKER}-daily-briefing.md` (falling back to `./{YYYYMMDDHHMMSS}-{TICKER}-daily-briefing.md` if directory creation fails, or rendering in chat if file-writing tools are unavailable; if the user requested intermediate outputs, also write `{dir}/{YYYYMMDDHHMMSS}-{TICKER}-daily-briefing-status-batch.md`).
+- Reply in chat with the three-part **Executive Summary** and a clickable Markdown link to the saved report file.
