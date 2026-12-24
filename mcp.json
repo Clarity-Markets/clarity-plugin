@@ -3,7 +3,14 @@
   "mcpServers": {
     "clarity": {
       "type": "streamable-http",
-      "url": "https://api.clarity-markets.com/mcp"
+      "url": "https://api.clarity-markets.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth"
+          }
+        }
+      }
     }
   }
 }
