@@ -7,7 +7,15 @@
       "extensions": {
         "com.openai": {
           "auth": {
-            "type": "oauth"
+            "type": "oauth",
+            "client": {
+              "mode": "dcr"
+            },
+            "authorizationServerBase": "https://zwexremjcszwnbaldhkh.supabase.co/auth/v1",
+            "authorizationUrl": "https://zwexremjcszwnbaldhkh.supabase.co/auth/v1/oauth/authorize",
+            "tokenUrl": "https://zwexremjcszwnbaldhkh.supabase.co/auth/v1/oauth/token",
+            "registrationUrl": "https://zwexremjcszwnbaldhkh.supabase.co/auth/v1/oauth/clients/register",
+            "resource": "https://api.clarity-markets.com/mcp"
           }
         }
       }
