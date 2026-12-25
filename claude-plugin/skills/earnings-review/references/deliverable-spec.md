@@ -31,7 +31,7 @@ Open with a 1-line **Market Reaction & Valuation Snapshot** (share price, post-e
 ## 6. `## Guidance & Outlook`
 
 - **New Forward Guidance Table**: Every newly issued quantitative guidance metric and range for the upcoming quarter and full fiscal year (`Period | Metric | New Guided Range | Prior Guidance | Implied Midpoint YoY / Revision`), or 1-sentence absence note if management issued no quantitative guidance.
-- **Guidance Track Record Table**: `{period_label}` actuals vs. prior guidance plus recent completed quarters (`Period | Metric | Guided Range | Actual | Beat/Miss vs Midpoint | Direction` using server-computed `midpoint`, `beat_miss_pct` on `"usd"` / `"usd_per_share"` / `"count"` / `"multiple"`, and `beat_miss_abs` percentage-point / bps delta on `"percent"` / `"bps"`, alongside consensus-comparable Street `revenue_surprise_pct` / `eps_surprise_pct` from `get_earnings_calendar`).
+- **Guidance Track Record Table**: `{period_label}` actuals vs. prior guidance plus recent completed quarters (`Period | Metric | Guided Range | Actual | Beat/Miss vs Midpoint | Direction` using server-computed `scorecard`, `revision_direction`/`prior_midpoint`, `midpoint`, `beat_miss_pct` on `"usd"` / `"usd_per_share"` / `"usd_per_unit"` / `"count"` / `"multiple"`, and `beat_miss_abs` percentage-point / bps delta on `"percent"` / `"bps"`, alongside consensus-comparable Street `revenue_surprise_pct` / `eps_surprise_pct` from `get_earnings_calendar`).
 - **Commentary (2–4 sentences)**: Evaluate whether management historically guides conservatively or aggressively, quantify the `{period_label}` beat/miss magnitude, and note strategic initiatives or investment shifts signaled for upcoming quarters.
 
 ## 7. `## Management Commentary`
@@ -49,7 +49,7 @@ Organize call insights thematically rather than by speaker across four subheadin
 
 ## 9. `## Insider Transactions`
 
-- **Table**: Recent discretionary open-market `Bought`/`Sold` trades (`is_tax_withholding=False`) and executive option exercises (`Insider | Title | Date | Type | Shares | Price | Value | 10b5-1` from `is_10b5_1`, deduplicating companion Form 4 Table I + Table II option-exercise rows), backed by `Page.summary` (`include_summary=True`) while summarizing routine zero-dollar RSU awards/gifts and `is_tax_withholding` sell-to-cover dispositions concisely in 1–2 rollup sentences—or state in one explicit sentence when zero insider transactions were reported in the window.
+- **Table**: Recent discretionary open-market `Bought`/`Sold` trades (`is_tax_withholding=False`) and executive option exercises (`Insider | Title | Date | Type | Shares | Price | Value | 10b5-1` from `is_10b5_1`, deduplicating companion Form 4 Table I + Table II option-exercise rows), backed by `Page.summary` (`include_summary=True`) while summarizing routine `$0` RSU awards/gifts and `is_tax_withholding` sell-to-cover dispositions concisely in 1–2 rollup sentences—or state in one explicit sentence when zero insider transactions were reported in the window.
 - **Commentary (1–2 sentences)**: Note factually whether activity reflects routine Rule `10b5-1` plan sales, mandatory tax-withholding sell-to-cover dispositions, clustered discretionary selling, or open-market insider purchases.
 
 ## 10. `## Key Risks & Watch Items`
